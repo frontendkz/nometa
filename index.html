@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="title">Мета-сұрақ сұрамаңыз!</title>
+
+     <meta name="description" content="Мета-сұрақ қоюды тоқтатыңыз. Хватит задавать мета-вопросы. Простые примеры, как экономить время в чатах.">
+    <!-- Facebook Meta Tags -->
+    <meta property="og:url" content="https://shape.roose.kz/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Мета-сұрақ сұрамаңыз! / Не задавайте мета-вопросы!">
+    <meta property="og:description" content="Мета-сұрақ қоюды тоқтатыңыз. Хватит задавать мета-вопросы. Простые примеры, как экономить время в чатах.">
+    <meta property="og:image" content="https://shape.roose.kz/shapekz.jpg">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="shape.roose.kz">
+    <meta property="twitter:url" content="https://shape.roose.kz/">
+    <meta name="twitter:title" content="Мета-сұрақ сұрамаңыз! / Не задавайте мета-вопросы!">
+    <meta name="twitter:description" content="Мета-сұрақ қоюды тоқтатыңыз. Хватит задавать мета-вопросы. Простые примеры, как экономить время в чатах.">
+    <meta name="twitter:image" content="https://shape.roose.kz/shapekz.jpg">
+  </head>
+  <body>
+    <div id="app">
+      <div class="meta meta1 pink" data-speed="0.05">?</div>
+      <div class="meta meta2 yellow" data-speed="-0.03">?</div>
+      <div class="meta meta3 green" data-speed="0.08">?</div>
+      <div class="meta meta4 blue" data-speed="0.02">?</div>
+      <div class="meta meta5 red" data-speed="-0.06">?</div>
+      <div class="lang-switcher">
+        <span id="lang-toggle" class="lang-toggle-text">Русский</span>
+      </div>
+      <section id="center">
+        <h1 data-i18n="title">Мета-сұрақ сұрамаңыз!</h1>
+        <p data-i18n="what_is_meta"><strong>Мета-сұрақ</strong> — ол басқа сұрақтардың, алдында қойылатын, бірақ ешқандай пайда жоқ сұрағы. Мысалы: <strong class="tag yellow">Сәлем, чатта фронтендерлер бар ма?</strong>, <strong class="tag blue">React-ті кім жақсы біледі?</strong> или <strong class="tag pink">Бір нәрсе сұрасам бола ма?</strong>.</p>
+        <p data-i18n="why_not" class="why">— Неге солай істеуге болмайды?</p>
+        <p data-i18n="explanation">Сіз өзіңіздің және басқалардың уақытын кетіріп, чатта флуд тудырасыз. Сіздің <strong class="tag coral">Сәлем!</strong> деген хабарламаңызға біреу жауап бергенше, сосын сіз негізгі мәселені жазғанша, содан кейін ол адам оны оқығанша көп уақыт өтеді. Оның үстіне, жауап беруге дайын адам сіздің нақты не сұрайтыныңызды білмейді (мүмкін сіздің сұрағыңыз оның тақырыбы емес шығар).</p>
+        <div class="chat">
+          <div class="card">
+            <h2 data-i18n="wrong_title">❌ Қате</h2>
+            <ul>
+              <li class="message"><span class="blue" data-i18n="chat_w_1">Бәріне салем!</span></li>
+              <li class="message right"><span class="pink" data-i18n="chat_w_2">Салем</span></li>
+              <li class="message right"><span class="aqua" data-i18n="chat_w_3">Саған да салем!</span></li>
+              <li class="message right"><span class="yellow" data-i18n="chat_w_4">Салем, салем</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2 data-i18n="right_title">✅ Дұрыс</h2>
+            <ul>
+              <li class="message"><span class="blue" data-i18n="chat_r_1">Бәріне салем, деректерді өңдеу үшін PUT немесе PATCH сұранысын қолданған дұрыс па?</span></li>
+              <li class="message right"><span class="yellow" data-i18n="chat_r_2">Бұл нені және қалай жаңартатыныңа байланысты. PUT бүкіл контентті жаңартады, ал PATCH тек бір бөлігін ғана.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
