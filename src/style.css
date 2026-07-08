@@ -194,11 +194,64 @@ strong {
     box-shadow: 3px 3px 0 0 var(--bshadow);
     border-radius: 30px;
     transition: transform .25s cubic-bezier(.645,.045,.355,1),box-shadow .25s cubic-bezier(.645,.045,.355,1);
+    position: relative;
+  }
 
-    &:hover {
-      box-shadow: 6px 6px 0 0 var(--bshadow);
-      transform: translate(-4px,-4px);
-    }
+  .card:first-child ul:hover {
+    box-shadow: 6px 6px 0 0 var(--bshadow);
+    animation: shake 0.5s ease-in-out both;
+  }
+
+  .card:last-child ul:hover {
+    box-shadow: 6px 6px 0 0 var(--bshadow);
+    animation: nod 0.5s ease-in-out both;
+  }
+
+  /* Confetti effect for the correct card */
+  .card:last-child ul::before,
+  .card:last-child ul::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-repeat: no-repeat;
+    z-index: -1;
+  }
+
+  .card:last-child ul:hover::before,
+  .card:last-child ul:hover::after {
+    opacity: 1;
+  }
+
+  .card:last-child ul:hover::before {
+    background-image:
+      radial-gradient(circle, var(--blue) 20%, transparent 20%),
+      radial-gradient(circle, transparent 20%, var(--pink) 20%, transparent 30%),
+      radial-gradient(circle, var(--yellow) 20%, transparent 20%),
+      radial-gradient(circle, var(--green) 20%, transparent 20%),
+      radial-gradient(circle, transparent 10%, var(--coral) 15%, transparent 20%),
+      radial-gradient(circle, var(--aqua) 20%, transparent 20%),
+      radial-gradient(circle, var(--red) 20%, transparent 20%),
+      radial-gradient(circle, var(--blue) 20%, transparent 20%);
+    background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%, 10% 10%;
+    animation: confetti-bottom 0.8s ease-out forwards;
+  }
+
+  .card:last-child ul:hover::after {
+    background-image:
+      radial-gradient(circle, var(--aqua) 20%, transparent 20%),
+      radial-gradient(circle, var(--yellow) 20%, transparent 20%),
+      radial-gradient(circle, transparent 10%, var(--pink) 15%, transparent 20%),
+      radial-gradient(circle, var(--coral) 20%, transparent 20%),
+      radial-gradient(circle, var(--blue) 20%, transparent 20%),
+      radial-gradient(circle, var(--red) 20%, transparent 20%),
+      radial-gradient(circle, transparent 10%, var(--green) 15%, transparent 20%);
+    background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 10% 10%, 20% 20%;
+    animation: confetti-top 0.8s ease-out forwards;
   }
 
   h2 {
@@ -289,4 +342,65 @@ strong {
 
 .lang-toggle-text:hover {
   color: var(--red);
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translate(-4px, -4px) rotate(0deg);
+  }
+  20% {
+    transform: translate(-8px, -4px) rotate(-2deg);
+  }
+  40% {
+    transform: translate(0px, -4px) rotate(2deg);
+  }
+  60% {
+    transform: translate(-8px, -4px) rotate(-2deg);
+  }
+  80% {
+    transform: translate(0px, -4px) rotate(2deg);
+  }
+}
+
+@keyframes nod {
+  0%, 100% {
+    transform: translate(-4px, -4px) translateY(0);
+  }
+  25% {
+    transform: translate(-4px, -4px) translateY(-5px);
+  }
+  50% {
+    transform: translate(-4px, -4px) translateY(2px);
+  }
+  75% {
+    transform: translate(-4px, -4px) translateY(-3px);
+  }
+}
+
+@keyframes confetti-bottom {
+  0% {
+    background-position:
+      50% 50%, 50% 50%, 50% 50%, 50% 50%,
+      50% 50%, 50% 50%, 50% 50%, 50% 50%;
+  }
+  100% {
+    background-position:
+      -10% 120%, -30% 100%, 10% 120%, 30% 130%,
+      50% 110%, 70% 140%, 90% 100%, 110% 120%;
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-top {
+  0% {
+    background-position:
+      50% 50%, 50% 50%, 50% 50%, 50% 50%,
+      50% 50%, 50% 50%, 50% 50%;
+  }
+  100% {
+    background-position:
+      -20% -20%, -10% -10%, 10% -20%, 40% -10%,
+      60% -20%, 90% -10%, 120% -20%;
+    opacity: 0;
+  }
 }
